@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum BatteryChemistry {
+  LEAD_ACID
+  LIFEPO4
+}
+
+model SolarSystem {
+  id               String          @id @default(uuid())
+  name             String
+  panelWatts       Float
+  peakSunHours     Float
+  systemEfficiency Float
+  batteryVoltage   Float
+  batteryCapacityAh Float
+  batteryChemistry BatteryChemistry
+
+  appliances Appliance[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Appliance {
+  id           String  @id @default(uuid())
+  systemId     String
+  name         String
+  watts        Float
+  dayHours     Float
+  nightHours   Float
+  isEssential  Boolean @default(false)
+  isActive     Boolean @default(true)
+
+  system SolarSystem @relation(fields: [systemId], references: [id], onDelete: Cascade)
+}
