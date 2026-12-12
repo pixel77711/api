@@ -37,3 +37,7 @@ export class CreateSystemDto {
   @IsEnum(BatteryChemistry)
   batteryChemistry: BatteryChemistry;
 }
+export class batteryChemistryDto {
+  @IsEnum(BatteryChemistry)
+  batteryChemistry: BatteryChemistry;
+}
