@@ -41,3 +41,8 @@ export class batteryChemistryDto {
   @IsEnum(BatteryChemistry)
   batteryChemistry: BatteryChemistry;
 }
+export class batteryCapacityDto {
+  @IsNumber()
+  @IsPositive()
+  batteryCapacityAh: number;
+}
