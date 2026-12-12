@@ -6,9 +6,7 @@ import {
   IsPositive,
   IsEnum,
 } from 'class-validator';
-
 import { BatteryChemistry } from '@prisma/client';
-
 export class CreateSystemDto {
   @IsString()
   @IsNotEmpty()
@@ -39,7 +37,7 @@ export class CreateSystemDto {
 }
 export class batteryChemistryDto {
   @IsEnum(BatteryChemistry)
-  batteryChemistry: BatteryChemistry;
+  batteryChemistry:BatteryChemistry;
 }
 export class batteryCapacityDto {
   @IsNumber()
