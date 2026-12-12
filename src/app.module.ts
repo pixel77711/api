@@ -5,6 +5,9 @@ import { AppService } from './app.service.js';
 import { SystemsModule } from './systems/systems.module.js';
 import { PrismaService } from './prisma.service.js';
 import { PrismaModule } from './prisma/prisma.module.js';
+import { AppliancesService } from './appliances/appliances.service.js';
+import { AppliancesController } from './appliances/appliances.controller.js';
+import { EnergyEngineModule } from './energy-engine/energy-engine.module.js';
 
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
@@ -21,8 +24,9 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     }),
     SystemsModule,
     PrismaModule,
+    EnergyEngineModule,
   ],
-  controllers: [AppController],
-  providers: [AppService, PrismaService],
+  controllers: [AppController, AppliancesController],
+  providers: [AppService, PrismaService, AppliancesService],
 })
 export class AppModule {}
