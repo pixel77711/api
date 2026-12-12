@@ -6,7 +6,7 @@ import {
   IsPositive,
   IsEnum,
 } from 'class-validator';
-import { BatteryChemistry } from '@prisma/client';
+
 
 export class CreateSystemDto {
   @IsString()
